@@ -1,0 +1,16 @@
+.env*
+!.env.example
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+*.log
+*.pem
+*.key
+.auth/
+auth.json
+.credentials.json
+*.html
+!monitor/index.html
+evidence/
+.DS_Store

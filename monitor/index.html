@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="nonce" content="__NONCE__">
+<title>Panda Vision Lab</title>
+<link rel="stylesheet" href="operator-ui.css">
+<link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+<main class="app">
+  <div class="subject"><img id="camera" alt=""><div id="camera-empty" class="camera-empty" data-i18n="카메라 영상 대기 중|Waiting for camera"></div></div>
+  <header class="topbar">
+    <div class="target surface"><span class="brand">P</span><strong>Panda Vision Lab</strong><span class="status-dot" id="link-dot"></span><span id="connection" data-i18n="연결 중|Connecting"></span></div>
+    <div class="view-tools surface"><label class="sr-only" for="view" data-i18n="카메라 시점|Camera view"></label><select id="view"><option value="main" data-i18n="메인 카메라|Main camera"></option><option value="top" data-i18n="위쪽 카메라|Top camera"></option><option value="front" data-i18n="정면 카메라|Front camera"></option></select></div>
+    <div class="top-right"><button class="estop" id="stop" data-i18n="정지|Stop"></button></div>
+  </header>
+  <nav class="tool-rail surface" data-i18n-label="도구|Tools">
+    <button data-panel="run"><span class="rail-icon">▶</span><span data-i18n="실행|Run"></span></button>
+    <button data-panel="events"><span class="rail-icon">≡</span><span data-i18n="기록|Events"></span></button>
+    <button data-panel="settings"><span class="rail-icon">文</span><span data-i18n="언어|Language"></span></button>
+  </nav>
+  <aside class="tool-panel surface" id="panel">
+    <div class="panel-title"><h2 id="panel-title"></h2><button class="close" id="close-panel" data-i18n-label="닫기|Close">×</button></div>
+    <div class="panel-body" id="run-panel">
+      <label class="field"><span data-i18n="과제|Task"></span><select id="task" aria-describedby="criteria" disabled></select></label>
+      <p id="criteria" class="task-criteria" hidden></p>
+      <label class="field"><span data-i18n="에이전트|Agent"></span><select id="agent"><option value="codex">Codex</option><option value="claude">Claude</option></select></label>
+      <label class="field"><span data-i18n="에이전트에게 보낼 지시문|Your prompt for the agent"></span><textarea id="prompt" rows="6" maxlength="4000"></textarea></label>
+      <label class="field"><span data-i18n="배치 시드 (선택)|Layout seed (optional)"></span><input id="seed" type="number" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="0–2147483647"></label>
+      <p class="muted" data-i18n="매번 새 에이전트가 시작됩니다. 같은 배치로 초기화하면 작성한 지시문을 수정해 다시 시도할 수 있습니다.|Each run starts a fresh agent. Keep the layout to edit your prompt and try again."></p>
+      <button class="primary wide" id="start" data-i18n="새 에이전트 시작|Start new agent"></button>
+      <button class="wide" id="repeat" hidden data-i18n="같은 배치로 초기화|Clear and keep this layout"></button>
+      <button class="wide" id="reset" data-i18n="초기화 및 정지 해제|Clear and release stop"></button>
+      <p id="run-hint" class="muted"></p>
+    </div>
+    <div class="panel-body" id="events-panel" hidden>
+      <div class="result-block"><span class="section-label" data-i18n="실행 과제|Run task"></span><strong id="actual-task">—</strong></div>
+      <div class="result-block"><span class="section-label" data-i18n="실행 에이전트 · 모델|Run agent · model"></span><strong id="actual-agent">—</strong></div>
+      <div class="result-block"><span class="section-label" data-i18n="실제 배치 시드|Actual layout seed"></span><strong id="actual-seed">—</strong></div>
+      <div class="result-block"><span class="section-label" data-i18n="성공 판정 · 강사 전용|Success · instructor only"></span><strong id="success">—</strong><p id="judge-note" class="result-text" hidden></p></div>
+      <div class="result-block"><span class="section-label" data-i18n="최종 응답|Final reply"></span><p id="reply" class="result-text">—</p></div>
+      <div class="result-block"><span class="section-label" data-i18n="도구 이벤트|Tool events"></span><div id="events" class="events">—</div></div>
+      <p id="error" class="error-text" role="alert"></p>
+    </div>
+    <div class="panel-body" id="settings-panel" hidden><label class="field"><span data-i18n="언어|Language"></span><select id="language"><option value="ko">한국어</option><option value="en">English</option></select></label></div>
+  </aside>
+  <div class="scene-info surface"><span>MuJoCo · <span id="camera-name"></span></span><span id="freshness">—</span></div>
+  <footer class="value-bar surface"><span class="measurement"><span data-i18n="실측 위치 XYZ|Measured position XYZ"></span><b id="xyz">— <small>mm</small></b></span><span class="rule"></span><span class="measurement"><span data-i18n="그립 간격|Grip gap"></span><b id="gap">— <small>mm</small></b></span></footer>
+  <button class="gate-chip" id="gate"><span class="status-dot" id="gate-dot"></span><span id="gate-text"></span></button>
+  <div class="corner-note surface" data-i18n="로컬 강사 화면|Local instructor view"></div>
+  <div class="stop-banner" id="stop-banner" role="status" hidden><strong data-i18n="정지가 잠겨 있습니다|Stop is latched"></strong><span data-i18n="초기화하여 정지를 해제하세요.|Clear to release the stop."></span></div>
+  <div class="toast" id="toast" role="alert" hidden><span id="toast-text"></span><button id="toast-close" data-i18n-label="알림 닫기|Dismiss">×</button></div>
+</main>
+<script src="monitor.js"></script>
+</body>
+</html>

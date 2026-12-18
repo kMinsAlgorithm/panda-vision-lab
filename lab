@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+case "${1:-start}" in
+setup)
+  command -v npm >/dev/null || { echo "Install Node.js with npm first." >&2; exit 1; }
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -r requirements.txt
+  mkdir -p .runtime/cli
+  npm install --prefix "$PWD/.runtime/cli" --no-fund --no-audit @openai/codex@0.177.1 @anthropic-ai/claude-code@2.1.337
+  if [[ ! -e .env ]]; then cp .env.example .env; fi
+  echo "Set the key for either CLI in .env, then run ./lab"
+  ;;
+start)
+  [[ -x .venv/bin/python ]] || { echo "Run ./lab setup first." >&2; exit 1; }
+  export PATH="$PWD/.runtime/cli/node_modules/.bin:$PATH"
+  export OPENBLAS_NUM_THREADS=1 LP_NUM_THREADS=2 OMP_NUM_THREADS=1
+  exec .venv/bin/python server.py ;;
+*) echo "Usage: ./lab [setup|start]" >&2; exit 2 ;;
+esac
