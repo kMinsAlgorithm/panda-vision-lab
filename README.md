@@ -11,9 +11,15 @@
 
 **Panda Vision Lab**은 카메라로 장면을 관찰하고 Franka Panda 로봇을 움직이는 실습 환경입니다. 직접 작성한 지시문을 Codex 또는 Claude Code에 보내고, 에이전트가 무엇을 관찰하고 어떤 동작을 선택했는지 웹 화면에서 따라가 보세요.
 
-| 03 · 칸막이 넘기 | 04 · 기둥 사이에서 꺼내기 | 05 · 수납함 정리 |
-| :---: | :---: | :---: |
-| ![주황색 칸막이 너머 파란 트레이에 놓인 빨간 블록](docs/images/divider.png) | ![네 기둥이 서 있는 작업대와 트레이에 놓인 블록](docs/images/posts.png) | ![로봇 집게 아래 노란 손잡이가 달린 파란 수납함](docs/images/storage.png) |
+<p align="center">
+  <a href="docs/images/pick-and-place.gif">
+    <img src="docs/images/pick-and-place.gif" width="580" alt="MuJoCo 시뮬레이션에서 Panda 로봇이 빨간 블록을 집어 파란 트레이에 놓고 집게를 들어 올리는 모습">
+  </a>
+  <br>
+  <strong>01 · 블록 옮기기</strong>　<em>“빨간 블록을 파란 트레이 안에 옮겨줘.”</em>
+  <br>
+  <sub>실제 MuJoCo 실습 녹화에서 대기 시간을 줄인 장면입니다.</sub>
+</p>
 
 ## 빠른 시작
 
@@ -76,6 +82,10 @@ cd panda-vision-lab
 > 지시문의 효과를 비교할 때는 에이전트와 배치를 고정하세요. 다른 날 같은 장면을 다시 만들려면 **기록 → 실제 배치 시드**에 표시된 숫자를 저장해 두세요.
 
 ## 단계별 과제
+
+| 03 · 칸막이 넘기 | 04 · 기둥 사이에서 꺼내기 | 05 · 수납함 정리 |
+| :---: | :---: | :---: |
+| ![주황색 칸막이 너머 파란 트레이에 놓인 빨간 블록](docs/images/divider.png) | ![네 기둥이 서 있는 작업대와 트레이에 놓인 블록](docs/images/posts.png) | ![로봇 집게 아래 노란 손잡이가 달린 파란 수납함](docs/images/storage.png) |
 
 | 단계 | 목표 | 관찰할 부분 |
 | :---: | --- | --- |
